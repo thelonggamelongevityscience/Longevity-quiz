@@ -1,1148 +1,737 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The 5 Blood Tests Cheat Sheet — Longevity Lab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=JetBrains+Mono:wght@300;400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #05080F;
-    --ink-2: #0A0F1A;
-    --ink-3: #111827;
-    --paper: #F5F0E8;
-    --paper-2: #EDE8DC;
-    --bio: #00C87A;
-    --bio-dim: rgba(0,200,122,0.12);
-    --bio-glow: rgba(0,200,122,0.25);
-    --gold: #C9954A;
-    --gold-dim: rgba(201,149,74,0.15);
-    --alert: #C94A4A;
-    --alert-dim: rgba(201,74,74,0.12);
-    --mist: rgba(245,240,232,0.06);
-    --rule: rgba(245,240,232,0.1);
-    --mono: 'JetBrains Mono', monospace;
-    --serif: 'Playfair Display', serif;
-    --body-serif: 'Instrument Serif', serif;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--mono);
-    min-height: 100vh;
-    position: relative;
-    overflow-x: hidden;
-  }
-
-  /* Grain texture overlay */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 999; opacity: 0.6;
-  }
-
-  /* Ambient background gradients */
-  .bg-ambient {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background: 
-      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(0,200,122,0.04) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 60% at 80% 80%, rgba(201,149,74,0.04) 0%, transparent 70%),
-      radial-gradient(ellipse 50% 30% at 50% 50%, rgba(10,15,26,0.8) 0%, transparent 100%);
-  }
-
-  .wrapper {
-    position: relative; z-index: 1;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 48px 32px 80px;
-  }
-
-  /* ─── HEADER ─── */
-  .header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: start;
-    gap: 32px;
-    margin-bottom: 48px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--rule);
-    animation: fadeUp 0.8s ease forwards;
-  }
-
-  .header-left { display: flex; flex-direction: column; gap: 12px; }
-
-  .issue-tag {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
-    color: var(--bio); font-weight: 500;
-  }
-  .issue-tag::before {
-    content: '';
-    width: 20px; height: 1px; background: var(--bio);
-  }
-
-  .main-title {
-    font-family: var(--serif);
-    font-size: clamp(38px, 5vw, 64px);
-    font-weight: 900;
-    line-height: 1.0;
-    letter-spacing: -0.02em;
-    color: var(--paper);
-  }
-
-  .main-title em {
-    font-style: italic;
-    color: var(--bio);
-  }
-
-  .subtitle {
-    font-size: 11px;
-    color: rgba(245,240,232,0.45);
-    letter-spacing: 0.05em;
-    line-height: 1.7;
-    max-width: 520px;
-  }
-
-  .header-right {
-    text-align: right;
-    display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
-  }
-
-  .badge {
-    border: 1px solid var(--gold);
-    padding: 8px 16px;
-    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold);
-    background: var(--gold-dim);
-  }
-
-  .meta-block {
-    font-size: 9px; color: rgba(245,240,232,0.3);
-    letter-spacing: 0.12em; line-height: 2;
-    text-align: right;
-  }
-
-  /* ─── INTRO BAND ─── */
-  .intro-band {
-    background: var(--mist);
-    border: 1px solid var(--rule);
-    border-left: 3px solid var(--bio);
-    padding: 20px 28px;
-    margin-bottom: 40px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 32px;
-    align-items: center;
-    animation: fadeUp 0.8s 0.1s ease both;
-  }
-
-  .intro-text {
-    font-family: var(--body-serif);
-    font-size: 15px;
-    color: rgba(245,240,232,0.75);
-    line-height: 1.7;
-    font-style: italic;
-  }
-
-  .intro-text strong { color: var(--paper); font-style: normal; font-family: var(--mono); font-size: 12px; }
-
-  .intro-stats {
-    display: flex; gap: 24px; flex-shrink: 0;
-  }
-
-  .stat { text-align: center; }
-  .stat-num {
-    font-family: var(--serif); font-size: 28px; font-weight: 900;
-    color: var(--bio); display: block; line-height: 1;
-  }
-  .stat-label {
-    font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase;
-    color: rgba(245,240,232,0.35); display: block; margin-top: 4px;
-  }
-
-  /* ─── SECTION LABELS ─── */
-  .section-label {
-    display: flex; align-items: center; gap: 16px;
-    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
-    color: rgba(245,240,232,0.3);
-    margin-bottom: 20px;
-  }
-  .section-label::after {
-    content: ''; flex: 1; height: 1px; background: var(--rule);
-  }
-
-  /* ─── TESTS GRID ─── */
-  .tests-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2px;
-    margin-bottom: 2px;
-    animation: fadeUp 0.8s 0.2s ease both;
-  }
-
-  .test-card {
-    background: var(--ink-2);
-    border: 1px solid var(--rule);
-    padding: 28px 28px 24px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s ease;
-  }
-
-  .test-card:hover { border-color: rgba(245,240,232,0.2); }
-
-  /* Numbered accent */
-  .test-card::before {
-    content: attr(data-num);
-    position: absolute; top: -10px; right: 16px;
-    font-family: var(--serif); font-size: 90px; font-weight: 900;
-    color: rgba(245,240,232,0.03); line-height: 1;
-    pointer-events: none; user-select: none;
-  }
-
-  .test-card.featured {
-    grid-column: 1 / -1;
-    background: linear-gradient(135deg, rgba(0,200,122,0.06) 0%, var(--ink-2) 50%);
-    border-color: rgba(0,200,122,0.2);
-  }
-
-  .card-header {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    margin-bottom: 16px;
-  }
-
-  .test-id {
-    font-size: 8px; letter-spacing: 0.3em; color: var(--bio);
-    text-transform: uppercase; font-weight: 500;
-  }
-
-  .priority-tag {
-    font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase;
-    padding: 3px 8px; border: 1px solid;
-  }
-  .priority-tag.critical { color: var(--alert); border-color: var(--alert); background: var(--alert-dim); }
-  .priority-tag.high { color: var(--gold); border-color: var(--gold); background: var(--gold-dim); }
-  .priority-tag.essential { color: var(--bio); border-color: var(--bio); background: var(--bio-dim); }
-
-  .test-name {
-    font-family: var(--serif);
-    font-size: clamp(22px, 2.5vw, 30px);
-    font-weight: 700;
-    line-height: 1.1;
-    margin-bottom: 4px;
-    color: var(--paper);
-  }
-
-  .test-fullname {
-    font-size: 9px; color: rgba(245,240,232,0.4);
-    letter-spacing: 0.1em; margin-bottom: 16px;
-    font-style: italic; font-family: var(--body-serif);
-  }
-
-  .card-divider { height: 1px; background: var(--rule); margin: 16px 0; }
-
-  .card-section-label {
-    font-size: 8px; letter-spacing: 0.25em; text-transform: uppercase;
-    color: rgba(245,240,232,0.3); margin-bottom: 8px;
-  }
-
-  .card-body {
-    font-size: 11px; color: rgba(245,240,232,0.6);
-    line-height: 1.7;
-  }
-
-  /* Range display */
-  .range-block {
-    margin-top: 16px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
-  .range-item {
-    padding: 10px 12px;
-    background: rgba(245,240,232,0.03);
-    border: 1px solid var(--rule);
-  }
-
-  .range-item.optimal { border-left: 2px solid var(--bio); }
-  .range-item.normal { border-left: 2px solid rgba(245,240,232,0.2); }
-
-  .range-type {
-    font-size: 7px; letter-spacing: 0.2em; text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-  .range-item.optimal .range-type { color: var(--bio); }
-  .range-item.normal .range-type { color: rgba(245,240,232,0.3); }
-
-  .range-value {
-    font-size: 13px; font-weight: 700; color: var(--paper);
-    font-family: var(--mono);
-  }
-
-  .range-note {
-    font-size: 9px; color: rgba(245,240,232,0.35);
-    margin-top: 3px; line-height: 1.4;
-  }
-
-  /* Mechanism pill */
-  .mechanism {
-    margin-top: 12px;
-    display: flex; gap: 6px; flex-wrap: wrap;
-  }
-
-  .mech-pill {
-    font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 3px 8px;
-    background: rgba(245,240,232,0.05);
-    border: 1px solid rgba(245,240,232,0.1);
-    color: rgba(245,240,232,0.45);
-  }
-
-  /* Why missed */
-  .why-missed {
-    margin-top: 14px;
-    padding: 12px 14px;
-    background: var(--alert-dim);
-    border-left: 2px solid var(--alert);
-    font-size: 10px;
-    color: rgba(245,240,232,0.6);
-    line-height: 1.6;
-  }
-
-  .why-missed strong { color: #e87878; font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 4px; }
-
-  /* Ask your doctor */
-  .doctor-script {
-    margin-top: 14px;
-    padding: 12px 14px;
-    background: var(--bio-dim);
-    border-left: 2px solid var(--bio);
-    font-size: 10px;
-    color: rgba(245,240,232,0.7);
-    line-height: 1.6;
-    font-style: italic;
-    font-family: var(--body-serif);
-  }
-
-  .doctor-script strong { color: var(--bio); font-style: normal; font-family: var(--mono); font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 4px; }
-
-  /* Featured card layout */
-  .test-card.featured .card-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-  }
-
-  /* ─── RISK METER ─── */
-  .risk-meter {
-    margin-top: 14px;
-  }
-
-  .risk-label { font-size: 8px; letter-spacing: 0.2em; color: rgba(245,240,232,0.3); text-transform: uppercase; margin-bottom: 8px; }
-
-  .risk-bar-track {
-    height: 4px;
-    background: rgba(245,240,232,0.07);
-    border-radius: 2px;
-    position: relative;
-    margin-bottom: 6px;
-  }
-
-  .risk-bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--bio), var(--gold), var(--alert));
-    width: var(--fill);
-  }
-
-  .risk-marker {
-    position: absolute;
-    top: -4px;
-    left: var(--marker);
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    transform: translateX(-50%);
-    box-shadow: 0 0 0 2px var(--bio);
-  }
-
-  .risk-scale {
-    display: flex; justify-content: space-between;
-    font-size: 7px; color: rgba(245,240,232,0.25); letter-spacing: 0.1em;
-  }
-
-  /* ─── BOTTOM ROW — 5th test full width ─── */
-  .test-card-full {
-    background: var(--ink-2);
-    border: 1px solid var(--rule);
-    padding: 28px 32px;
-    margin-bottom: 2px;
-    position: relative;
-    overflow: hidden;
-    animation: fadeUp 0.8s 0.3s ease both;
-  }
-
-  .test-card-full::before {
-    content: attr(data-num);
-    position: absolute; top: -10px; right: 24px;
-    font-family: var(--serif); font-size: 120px; font-weight: 900;
-    color: rgba(245,240,232,0.025); line-height: 1;
-    pointer-events: none;
-  }
-
-  .test-card-full .card-inner {
-    display: grid;
-    grid-template-columns: 280px 1fr 1fr;
-    gap: 32px;
-    align-items: start;
-  }
-
-  /* ─── SCRIPT PANEL ─── */
-  .script-panel {
-    background: var(--ink-3);
-    border: 1px solid rgba(201,149,74,0.25);
-    padding: 28px 32px;
-    margin-bottom: 32px;
-    position: relative;
-    animation: fadeUp 0.8s 0.4s ease both;
-  }
-
-  .script-panel::before {
-    content: '"';
-    font-family: var(--serif); font-size: 120px; font-weight: 900;
-    color: rgba(201,149,74,0.06); position: absolute;
-    top: -20px; left: 16px; line-height: 1; pointer-events: none;
-  }
-
-  .script-title {
-    font-family: var(--serif); font-size: 22px; font-weight: 700;
-    margin-bottom: 6px; color: var(--gold);
-  }
-
-  .script-subtitle {
-    font-size: 10px; color: rgba(245,240,232,0.4);
-    letter-spacing: 0.1em; margin-bottom: 20px;
-  }
-
-  .script-inner {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
-  }
-
-  .script-block {
-    border: 1px solid var(--rule);
-    padding: 16px 20px;
-    background: rgba(245,240,232,0.02);
-  }
-
-  .script-block-label {
-    font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 10px;
-  }
-
-  .script-text {
-    font-family: var(--body-serif);
-    font-size: 13px; line-height: 1.7;
-    color: rgba(245,240,232,0.7);
-    font-style: italic;
-  }
-
-  .script-text strong {
-    color: var(--paper); font-style: normal;
-    font-family: var(--mono); font-size: 11px;
-  }
-
-  /* ─── COMPARISON TABLE ─── */
-  .comparison-section {
-    margin-bottom: 32px;
-    animation: fadeUp 0.8s 0.5s ease both;
-  }
-
-  .compare-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 11px;
-  }
-
-  .compare-table thead tr {
-    background: rgba(245,240,232,0.04);
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .compare-table th {
-    padding: 10px 16px; text-align: left;
-    font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: rgba(245,240,232,0.4); font-weight: 500;
-  }
-
-  .compare-table th:first-child { width: 160px; }
-
-  .compare-table tbody tr {
-    border-bottom: 1px solid rgba(245,240,232,0.04);
-    transition: background 0.2s;
-  }
-
-  .compare-table tbody tr:hover { background: rgba(245,240,232,0.02); }
-
-  .compare-table td {
-    padding: 12px 16px; vertical-align: top;
-    color: rgba(245,240,232,0.65);
-    line-height: 1.5;
-  }
-
-  .compare-table td:first-child {
-    font-weight: 600; color: var(--paper);
-    font-size: 12px; font-family: var(--mono);
-  }
-
-  .compare-table .standard { color: rgba(201,74,74,0.7); }
-  .compare-table .optimal-val { color: var(--bio); font-weight: 600; }
-  .compare-table .detect { font-size: 10px; color: rgba(245,240,232,0.5); }
-
-  /* ─── BOTTOM ROW ─── */
-  .bottom-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 2px;
-    margin-bottom: 40px;
-    animation: fadeUp 0.8s 0.6s ease both;
-  }
-
-  .info-panel {
-    background: var(--ink-2);
-    border: 1px solid var(--rule);
-    padding: 24px;
-  }
-
-  .info-panel-title {
-    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 14px;
-    display: flex; align-items: center; gap: 8px;
-  }
-
-  .info-panel-title::before {
-    content: ''; width: 16px; height: 1px; background: var(--gold);
-  }
-
-  .info-list { list-style: none; }
-
-  .info-list li {
-    font-size: 11px; color: rgba(245,240,232,0.55);
-    padding: 6px 0; border-bottom: 1px solid rgba(245,240,232,0.04);
-    line-height: 1.5; display: flex; gap: 10px; align-items: baseline;
-  }
-
-  .info-list li::before {
-    content: '→'; color: var(--bio); font-size: 9px; flex-shrink: 0;
-  }
-
-  .info-list li:last-child { border-bottom: none; }
-
-  /* ─── FOOTER ─── */
-  .footer {
-    border-top: 1px solid var(--rule);
-    padding-top: 24px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 32px;
-    align-items: start;
-    animation: fadeUp 0.8s 0.7s ease both;
-  }
-
-  .footer-disclaimer {
-    font-size: 9px; color: rgba(245,240,232,0.25);
-    line-height: 1.8; letter-spacing: 0.02em;
-  }
-
-  .footer-brand {
-    text-align: right;
-  }
-
-  .brand-name {
-    font-family: var(--serif); font-size: 16px; font-weight: 700;
-    color: var(--paper);
-  }
-
-  .brand-handle {
-    font-size: 9px; color: var(--bio); letter-spacing: 0.1em;
-    margin-top: 4px;
-  }
-
-  /* ─── ANIMATIONS ─── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ─── DECORATIVE ELEMENTS ─── */
-  .corner-accent {
-    position: absolute; top: 0; right: 0;
-    width: 60px; height: 60px;
-    border-top: 1px solid var(--bio);
-    border-right: 1px solid var(--bio);
-    opacity: 0.3;
-  }
-
-  .corner-accent-br {
-    position: absolute; bottom: 0; left: 0;
-    width: 40px; height: 40px;
-    border-bottom: 1px solid rgba(245,240,232,0.1);
-    border-left: 1px solid rgba(245,240,232,0.1);
-  }
-
-  /* Vertical rule on featured */
-  .vert-rule {
-    width: 1px; background: var(--rule); align-self: stretch;
-  }
-
-  /* Timeline dots */
-  .detection-timeline {
-    margin-top: 14px;
-  }
-
-  .timeline-label { font-size: 8px; letter-spacing: 0.2em; color: rgba(245,240,232,0.3); text-transform: uppercase; margin-bottom: 10px; }
-
-  .timeline-track {
-    display: flex; align-items: center; gap: 0;
-    position: relative;
-  }
-
-  .timeline-dot {
-    width: 10px; height: 10px; border-radius: 50%;
-    flex-shrink: 0; position: relative; z-index: 1;
-  }
-
-  .timeline-line {
-    flex: 1; height: 1px;
-  }
-
-  .timeline-years {
-    display: flex; justify-content: space-between;
-    font-size: 8px; color: rgba(245,240,232,0.3);
-    margin-top: 6px; letter-spacing: 0.05em;
-  }
-
-  /* ─── PRINT STYLES ─── */
-  @media print {
-    body { background: white; color: black; }
-    .bg-ambient, body::before { display: none; }
-  }
-
-  /* ─── RESPONSIVE ─── */
-  @media (max-width: 768px) {
-    .wrapper { padding: 24px 16px 48px; }
-    .tests-grid { grid-template-columns: 1fr; }
-    .test-card.featured .card-inner { grid-template-columns: 1fr; }
-    .test-card-full .card-inner { grid-template-columns: 1fr; }
-    .script-inner { grid-template-columns: 1fr; }
-    .bottom-row { grid-template-columns: 1fr; }
-    .header { grid-template-columns: 1fr; }
-    .intro-band { grid-template-columns: 1fr; }
-    .intro-stats { justify-content: flex-start; }
-    .footer { grid-template-columns: 1fr; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 6 Hormone &amp; Midlife Labs Your Doctor Skips | @the_long_game_daily</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --plum-primary: #5B3E4E;
+      --plum-deep: #3E2835;
+      --plum-soft: #755366;
+      --cream-bg: #F6F2ED;
+      --cream-card: #FFFFFF;
+      --cream-tint: #EFE8E0;
+      --ink-dark: #261920;
+      --ink-muted: #5D4B54;
+      --border-soft: #DFD4CA;
+      --accent-rose: #8E4A5E;
+      --accent-sage: #2F5D4B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--cream-bg);
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Brand Header */
+    .brand-hero {
+      background: linear-gradient(160deg, var(--plum-primary) 0%, var(--plum-deep) 100%);
+      color: #F6F2ED;
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(62, 40, 53, 0.16);
+      margin-bottom: 24px;
+    }
+
+    .brand-logo {
+      max-width: 270px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 18px;
+      display: block;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E7D5C9;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 5.5vw, 3.1rem);
+      line-height: 1.1;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: #F2D8C9;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: #EFE6DF;
+      max-width: 580px;
+      margin: 0 auto 22px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: #F6F2ED;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(246, 242, 237, 0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Intro & Note Cards */
+    .card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 24px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(62, 40, 53, 0.04);
+    }
+
+    .callout-plum {
+      background: var(--cream-tint);
+      border-left: 4px solid var(--plum-primary);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .callout-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--plum-primary);
+      margin-bottom: 6px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 0.97rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Lab Cards */
+    .lab-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 24px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(62, 40, 53, 0.05);
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .lab-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--plum-primary);
+    }
+
+    .lab-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--cream-tint);
+      color: var(--plum-deep);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .lab-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .lab-subtitle {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--plum-primary);
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    .symptom-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+
+    .symptom-list li {
+      background: var(--cream-bg);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      color: var(--ink-dark);
+    }
+
+    .range-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .range-box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .range-optimal {
+      background: #F1F6F3;
+      border-color: #B8D2C6;
+    }
+
+    .range-standard {
+      background: #FAF2F4;
+      border-color: #E2C4CC;
+    }
+
+    .range-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .range-optimal .range-label {
+      color: var(--accent-sage);
+    }
+
+    .range-standard .range-label {
+      color: var(--accent-rose);
+    }
+
+    .range-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .range-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .script-box {
+      background: var(--plum-primary);
+      color: #F6F2ED;
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-top: 14px;
+    }
+
+    .script-box .section-label {
+      color: #EBD8CE;
+      margin-top: 0;
+    }
+
+    .script-box p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.18rem;
+      font-style: italic;
+      color: #FFFFFF;
+    }
+
+    /* Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 520px;
+    }
+
+    th {
+      background: var(--plum-primary);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--cream-bg);
+    }
+
+    /* Ordering & Next Steps */
+    .bullet-clean {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .bullet-clean li {
+      margin-bottom: 8px;
+      font-size: 0.93rem;
+    }
+
+    .playbook-banner {
+      background: linear-gradient(155deg, var(--plum-deep) 0%, var(--plum-primary) 100%);
+      color: #F6F2ED;
+      border-radius: 18px;
+      padding: 26px 22px;
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .playbook-banner h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+    }
+
+    .playbook-banner p {
+      color: #EFE6DF;
+      max-width: 560px;
+      margin: 0 auto 12px;
+    }
+
+    .handle-highlight {
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: 700;
+      color: #F5DEC9;
+      letter-spacing: 0.03em;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    footer strong {
+      color: var(--plum-primary);
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
 
-<div class="bg-ambient"></div>
+    <!-- HERO -->
+    <header class="brand-hero">
+      <img src="transparent%20logo%20tlg.png" alt="The Long Game — Women Over 40" class="brand-logo">
 
-<div class="wrapper">
+      <div class="eyebrow">Unfiltered Midlife Lab Cheat Sheet</div>
+      <h1>The 6 Hormone &amp; Midlife Labs Your Doctor <em>Skips</em></h1>
+      <p class="hero-sub">
+        Feel like garbage even though your doctor says your basic labs look “normal”? Here are the 6 investigative blood markers to ask about when you want to feel human today.
+      </p>
 
-  <!-- ─── HEADER ─── -->
-  <header class="header">
-    <div class="header-left">
-      <span class="issue-tag">Longevity Lab Intelligence Brief</span>
-      <h1 class="main-title">The 5 Blood Tests<br><em>Your Doctor Never</em><br>Orders.</h1>
-      <p class="subtitle">
-        The standard panel was designed to catch disease after it happens. 
-        These five tests catch it 10–20 years before — when prevention is still possible.
+      <div class="meta-strip">
+        <span class="meta-pill">6 Investigative Markers</span>
+        <span class="meta-pill">Perimenopause &amp; 40+ Focus</span>
+        <span class="meta-pill">@the_long_game_daily</span>
+      </div>
+    </header>
+
+    <!-- OPENING REALITY CHECK -->
+    <section class="card">
+      <div class="callout-title">Why You Feel Awful Despite “Normal” Results</div>
+      <p>
+        Standard annual bloodwork is built to catch late-stage disease—not the messy hormonal shifts, thyroid conversion bottlenecks, iron and mineral depletion, and insulin swings that leave women in their 40s exhausted, wired at 3 AM, foggy, and furious for no clear reason.
+      </p>
+      <p>
+        “Normal” on a lab sheet simply means you fall inside a wide statistical average—not that your hormones, minerals, or energy systems are actually supporting how you feel day to day.
+      </p>
+    </section>
+
+    <div class="callout-plum">
+      <div class="callout-title">Real Talk Before You Walk Into an Appointment</div>
+      <p>
+        I’m not a doctor, I’m just your midlife hype woman. Use this guide as a starting checklist to ask smarter questions, advocate for deeper testing, and bring real data to your provider.
       </p>
     </div>
-    <div class="header-right">
-      <div class="badge">Complimentary Intelligence Report</div>
-      <div class="meta-block">
-        EVIDENCE GRADE: HIGH<br>
-        SOURCES: 14 PEER-REVIEWED<br>
-        LAST REVIEWED: 2025<br>
-        NOT MEDICAL ADVICE
-      </div>
-    </div>
-  </header>
 
-  <!-- ─── INTRO BAND ─── -->
-  <div class="intro-band">
-    <p class="intro-text">
-      Your annual physical uses the same blood panel your grandfather received in 1975. 
-      It catches <strong>active disease</strong> — not <strong>silent progression</strong>. 
-      The five markers below detect the mechanisms that <em>cause</em> cardiovascular disease, 
-      metabolic dysfunction, and cognitive decline — typically a decade before symptoms appear.
-      None are experimental. All are evidence-based. Most are never ordered.
-    </p>
-    <div class="intro-stats">
-      <div class="stat">
-        <span class="stat-num">5</span>
-        <span class="stat-label">Key Tests</span>
+    <!-- LAB 01 -->
+    <article class="lab-card">
+      <div class="lab-header">
+        <span class="lab-num">Marker 01 &bull; Thyroid Conversion</span>
+        <span class="lab-tag">High Priority for Fatigue</span>
       </div>
-      <div class="stat">
-        <span class="stat-num">10–20</span>
-        <span class="stat-label">Yrs Earlier</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">$0</span>
-        <span class="stat-label">To Ask For</span>
-      </div>
-    </div>
-  </div>
+      <h2 class="lab-title">Free T3 &amp; Reverse T3</h2>
+      <div class="lab-subtitle">Go beyond a single TSH number</div>
 
-  <!-- ─── TESTS 1 & 2 ─── -->
-  <div class="section-label">Core Cardiovascular Intelligence</div>
+      <div class="section-label">What It Investigates</div>
+      <p>
+        Most doctors only order TSH (Thyroid-Stimulating Hormone), which only shows how loudly the pituitary is signaling your thyroid. It doesn’t tell you whether your body is actually converting storage hormone (T4) into active <strong>Free T3</strong>—or shunting it into inactive <strong>Reverse T3</strong> during periods of high stress, under-eating, or poor sleep.
+      </p>
 
-  <div class="tests-grid">
+      <ul class="symptom-list">
+        <li>Bone-deep fatigue that sleep doesn’t fix</li>
+        <li>Cold hands and feet</li>
+        <li>Hair shedding or thinning</li>
+        <li>Stubborn weight that won’t budge</li>
+      </ul>
 
-    <!-- TEST 01: ApoB — FEATURED -->
-    <div class="test-card featured" data-num="01">
-      <div class="corner-accent"></div>
-      <div class="card-header">
-        <span class="test-id">Test 01 · Cardiovascular</span>
-        <span class="priority-tag critical">Critical Priority</span>
-      </div>
-      <div class="card-inner">
-        <div>
-          <div class="test-name">ApoB</div>
-          <div class="test-fullname">Apolipoprotein B</div>
-          <div class="card-section-label">What It Measures</div>
-          <div class="card-body">
-            ApoB counts the actual number of dangerous lipid particles in your blood — not their weight. 
-            Every ApoB particle can penetrate arterial walls and trigger plaque formation. 
-            LDL cholesterol (what standard panels test) measures particle weight, missing particle count entirely.
-          </div>
-          <div class="why-missed">
-            <strong>Why Doctors Don't Order It</strong>
-            Two people with identical LDL can have 3× different ApoB levels — and 3× different cardiac risk. 
-            Standard panels were designed pre-2000. ApoB wasn't widely validated until 2006.
-          </div>
-          <div class="mechanism">
-            <span class="mech-pill">Arterial plaque</span>
-            <span class="mech-pill">Cardiac risk</span>
-            <span class="mech-pill">Stroke risk</span>
-          </div>
+      <div class="range-grid">
+        <div class="range-box range-optimal">
+          <div class="range-label">Functional / Optimal Target</div>
+          <div class="range-value">Upper-mid Free T3</div>
+          <div class="range-note">Paired with low-to-moderate Reverse T3 alongside your clinician’s reference range</div>
         </div>
-        <div class="vert-rule"></div>
-        <div>
-          <div class="range-block">
-            <div class="range-item optimal">
-              <div class="range-type">Optimal Range</div>
-              <div class="range-value">&lt; 80 mg/dL</div>
-              <div class="range-note">For longevity optimization</div>
-            </div>
-            <div class="range-item normal">
-              <div class="range-type">"Normal" Range</div>
-              <div class="range-value">&lt; 130 mg/dL</div>
-              <div class="range-note">Standard threshold — too wide</div>
-            </div>
-          </div>
-          <div class="detection-timeline">
-            <div class="timeline-label">Detection window vs. standard testing</div>
-            <div class="timeline-track">
-              <div class="timeline-dot" style="background: var(--bio);"></div>
-              <div class="timeline-line" style="background: linear-gradient(90deg, var(--bio), var(--gold));"></div>
-              <div class="timeline-dot" style="background: var(--gold);"></div>
-              <div class="timeline-line" style="background: linear-gradient(90deg, var(--gold), var(--alert));"></div>
-              <div class="timeline-dot" style="background: var(--alert);"></div>
-            </div>
-            <div class="timeline-years">
-              <span>ApoB detects</span>
-              <span>↑ LDL detects</span>
-              <span>Event</span>
-            </div>
-          </div>
-          <div class="doctor-script">
-            <strong>Say To Your Doctor</strong>
-            "I'd like ApoB added to my lipid panel. It gives a more accurate picture of cardiovascular risk than LDL alone."
-          </div>
+        <div class="range-box range-standard">
+          <div class="range-label">Standard Screening Gap</div>
+          <div class="range-value">TSH Alone</div>
+          <div class="range-note">Can look “normal” even when active cellular thyroid hormone is low</div>
         </div>
       </div>
-    </div>
 
-    <!-- TEST 02 -->
-    <div class="test-card" data-num="02">
-      <div class="card-header">
-        <span class="test-id">Test 02 · Metabolic</span>
-        <span class="priority-tag critical">Critical Priority</span>
+      <div class="script-box">
+        <div class="section-label">What to Ask Your Provider</div>
+        <p>“Since I’m still dealing with fatigue and sluggishness, can we look at Free T3 and Reverse T3 alongside TSH to see how my thyroid hormone is actually converting?”</p>
       </div>
-      <div class="test-name">Fasting<br>Insulin</div>
-      <div class="test-fullname">Serum Insulin, Fasting</div>
-      <div class="card-section-label">What It Measures</div>
-      <div class="card-body">
-        Insulin resistance — the root cause of type 2 diabetes, metabolic syndrome, and a major driver 
-        of cardiovascular disease and Alzheimer's. Fasting glucose (what standard panels test) 
-        only rises after your pancreas is already significantly impaired. Fasting insulin rises 
-        10–15 years before glucose moves.
-      </div>
-      <div class="range-block">
-        <div class="range-item optimal">
-          <div class="range-type">Optimal</div>
-          <div class="range-value">&lt; 6 µIU/mL</div>
-          <div class="range-note">Insulin sensitive</div>
-        </div>
-        <div class="range-item normal">
-          <div class="range-type">"Normal"</div>
-          <div class="range-value">&lt; 25 µIU/mL</div>
-          <div class="range-note">Includes pre-diabetes</div>
-        </div>
-      </div>
-      <div class="why-missed">
-        <strong>Why Doctors Miss It</strong>
-        Fasting glucose is the standard screen. By the time glucose is elevated, insulin has been 
-        dangerously high for years. The "normal" range is calibrated to the average — which includes 
-        a population already trending toward metabolic disease.
-      </div>
-      <div class="doctor-script">
-        <strong>Say To Your Doctor</strong>
-        "Can we add fasting insulin to my metabolic panel? I want an early view of insulin sensitivity."
-      </div>
-    </div>
+    </article>
 
-    <!-- TEST 03 -->
-    <div class="test-card" data-num="03">
-      <div class="card-header">
-        <span class="test-id">Test 03 · Inflammation</span>
-        <span class="priority-tag high">High Priority</span>
+    <!-- LAB 02 -->
+    <article class="lab-card">
+      <div class="lab-header">
+        <span class="lab-num">Marker 02 &bull; Metabolic &amp; Hormone Crosstalk</span>
+        <span class="lab-tag">Energy &amp; Cravings</span>
       </div>
-      <div class="test-name">hs-CRP</div>
-      <div class="test-fullname">High-Sensitivity C-Reactive Protein</div>
-      <div class="card-section-label">What It Measures</div>
-      <div class="card-body">
-        Chronic systemic inflammation — the biological root mechanism behind heart disease, 
-        most cancers, Alzheimer's, and autoimmune conditions. Standard CRP detects acute 
-        infection. hs-CRP is 10× more sensitive, catching the low-grade silent inflammation 
-        that causes slow, decades-long cellular damage.
+      <h2 class="lab-title">Fasting Insulin</h2>
+      <div class="lab-subtitle">Serum Insulin (Fasting)</div>
+
+      <div class="section-label">What It Investigates</div>
+      <p>
+        Fasting glucose and A1C often stay in the normal range for years because your body works overtime pumping out extra <strong>insulin</strong> to keep blood sugar steady. Elevated insulin and fluctuating midlife hormones can make energy crashes, cravings, and midsection shifts feel much harder to manage.
+      </p>
+
+      <ul class="symptom-list">
+        <li>Afternoon energy slumps</li>
+        <li>Waking up wired in the middle of the night</li>
+        <li>Strong sugar or carb cravings</li>
+        <li>Feeling shaky or hangry between meals</li>
+      </ul>
+
+      <div class="range-grid">
+        <div class="range-box range-optimal">
+          <div class="range-label">Functional / Optimal Target</div>
+          <div class="range-value">&lt; 6 &mu;IU/mL</div>
+          <div class="range-note">Reflects healthier baseline insulin sensitivity (verify assay units with your lab)</div>
+        </div>
+        <div class="range-box range-standard">
+          <div class="range-label">Typical Lab “Normal”</div>
+          <div class="range-value">Often up to ~25 &mu;IU/mL</div>
+          <div class="range-note">Wide ranges can mask early insulin resistance</div>
+        </div>
       </div>
-      <div class="range-block">
-        <div class="range-item optimal">
-          <div class="range-type">Optimal</div>
+
+      <div class="script-box">
+        <div class="section-label">What to Ask Your Provider</div>
+        <p>“Can we add a fasting insulin test to my panel so we can check early insulin patterns—not just fasting glucose?”</p>
+      </div>
+    </article>
+
+    <!-- LAB 03 -->
+    <article class="lab-card">
+      <div class="lab-header">
+        <span class="lab-num">Marker 03 &bull; Iron Reserves</span>
+        <span class="lab-tag">Exhaustion &amp; Brain Fog</span>
+      </div>
+      <h2 class="lab-title">Ferritin</h2>
+      <div class="lab-subtitle">Stored iron—not just red blood cell count</div>
+
+      <div class="section-label">What It Investigates</div>
+      <p>
+        A standard CBC can look completely fine while your <strong>ferritin</strong> (stored iron) is running on fumes—especially if you’ve had heavy periods, restrictive diets, or years of high stress. Low iron stores affect oxygen transport, mood, focus, and stamina long before full-blown anemia shows up.
+      </p>
+
+      <ul class="symptom-list">
+        <li>Feeling winded on stairs or light workouts</li>
+        <li>Mental fog and trouble concentrating</li>
+        <li>Restless legs at night</li>
+        <li>Low stamina and heavy limbs</li>
+      </ul>
+
+      <div class="range-grid">
+        <div class="range-box range-optimal">
+          <div class="range-label">Functional / Optimal Target</div>
+          <div class="range-value">~50–100+ ng/mL</div>
+          <div class="range-note">Many women feel symptomatic well above the bottom of lab ranges</div>
+        </div>
+        <div class="range-box range-standard">
+          <div class="range-label">Typical Lab “Normal”</div>
+          <div class="range-value">Often starts ~12–15 ng/mL</div>
+          <div class="range-note">Technically “normal” on paper, frequently exhausting in real life</div>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="section-label">What to Ask Your Provider</div>
+        <p>“Even if my basic blood count is normal, could we check my ferritin to make sure my iron stores aren’t depleted?”</p>
+      </div>
+    </article>
+
+    <!-- LAB 04 -->
+    <article class="lab-card">
+      <div class="lab-header">
+        <span class="lab-num">Marker 04 &bull; Bioavailable Hormones</span>
+        <span class="lab-tag">Drive, Mood &amp; Muscle</span>
+      </div>
+      <h2 class="lab-title">SHBG &amp; Free Testosterone</h2>
+      <div class="lab-subtitle">Sex Hormone-Binding Globulin + unbound testosterone</div>
+
+      <div class="section-label">What It Investigates</div>
+      <p>
+        <strong>SHBG</strong> acts like a taxi that binds up sex hormones in your bloodstream. When SHBG is high—or when hormones shift across perimenopause—less hormone stays free and active for your tissues, even if a basic total number looks decent on paper.
+      </p>
+
+      <ul class="symptom-list">
+        <li>Dropped libido or low drive</li>
+        <li>Feeling flat, unmotivated, or emotionally blunted</li>
+        <li>Harder time maintaining strength and recovery</li>
+        <li>Midlife hormone rollercoasters</li>
+      </ul>
+
+      <div class="range-grid">
+        <div class="range-box range-optimal">
+          <div class="range-label">What to Look For</div>
+          <div class="range-value">Context + Free Fraction</div>
+          <div class="range-note">Interpreted alongside cycle timing, symptoms, and full hormone context</div>
+        </div>
+        <div class="range-box range-standard">
+          <div class="range-label">Standard Screening Gap</div>
+          <div class="range-value">Skipped or Total-Only</div>
+          <div class="range-note">Misses how much hormone is actually available to act</div>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="section-label">What to Ask Your Provider</div>
+        <p>“Can we check SHBG and free testosterone along with my hormone picture so we see what’s actually bioavailable—not just bound up?”</p>
+      </div>
+    </article>
+
+    <!-- LAB 05 -->
+    <article class="lab-card">
+      <div class="lab-header">
+        <span class="lab-num">Marker 05 &bull; Cellular Minerals &amp; Electrolytes</span>
+        <span class="lab-tag">Thyroid &amp; Nervous System Fuel</span>
+      </div>
+      <h2 class="lab-title">RBC Magnesium &amp; Serum Electrolytes</h2>
+      <div class="lab-subtitle">Magnesium, Sodium, Potassium, Chloride &amp; Calcium</div>
+
+      <div class="section-label">What It Investigates</div>
+      <p>
+        Years of sluggish thyroid function, chronic stress, and hormone fluctuations quietly drain your mineral reserves. Basic serum magnesium only reflects ~1% of your body’s magnesium—so checking <strong>RBC Magnesium</strong> alongside full <strong>serum electrolytes</strong> reveals cellular depletion that drives anxiety, twitching, heart palpitations, and exhaustion.
+      </p>
+
+      <ul class="symptom-list">
+        <li>3 AM wake-ups, racing thoughts &amp; wired nerves</li>
+        <li>Muscle cramps, eye twitches &amp; tension</li>
+        <li>Heart flutters or feeling easily overwhelmed</li>
+        <li>Sluggish thyroid conversion &amp; low stamina</li>
+      </ul>
+
+      <div class="range-grid">
+        <div class="range-box range-optimal">
+          <div class="range-label">Functional / Optimal Target</div>
+          <div class="range-value">Upper-half RBC Mag</div>
+          <div class="range-note">Balanced electrolytes without borderline-low sodium, chloride, or magnesium</div>
+        </div>
+        <div class="range-box range-standard">
+          <div class="range-label">Standard Screening Gap</div>
+          <div class="range-value">Skipped or Serum-Only</div>
+          <div class="range-note">Often ignored until levels are severely depleted</div>
+        </div>
+      </div>
+
+      <div class="script-box">
+        <div class="section-label">What to Ask Your Provider</div>
+        <p>“Given my fatigue and stress load, can we check RBC Magnesium alongside my full electrolyte panel—and look at key nutrient levels like Vitamin D and B12?”</p>
+      </div>
+    </article>
+
+    <!-- LAB 06 -->
+    <article class="lab-card">
+      <div class="lab-header">
+        <span class="lab-num">Marker 06 &bull; Low-Grade Inflammation</span>
+        <span class="lab-tag">Aches, Puffiness &amp; Recovery</span>
+      </div>
+      <h2 class="lab-title">hs-CRP</h2>
+      <div class="lab-subtitle">High-Sensitivity C-Reactive Protein</div>
+
+      <div class="section-label">What It Investigates</div>
+      <p>
+        Standard CRP is typically used to spot acute infection or major flare-ups, whereas <strong>hs-CRP</strong> is calibrated to detect subtle, low-grade systemic inflammation. Fluctuating hormones, poor sleep, and chronic stress can all nudge baseline inflammation upward.
+      </p>
+
+      <ul class="symptom-list">
+        <li>Waking up stiff, achy, or puffy</li>
+        <li>Slow recovery after normal movement</li>
+        <li>Feeling generally “inflamed” or heavy</li>
+        <li>Unexplained baseline wear-and-tear</li>
+      </ul>
+
+      <div class="range-grid">
+        <div class="range-box range-optimal">
+          <div class="range-label">Functional / Optimal Target</div>
           <div class="range-value">&lt; 1.0 mg/L</div>
-          <div class="range-note">Low inflammatory state</div>
+          <div class="range-note">Indicates lower baseline low-grade inflammatory load</div>
         </div>
-        <div class="range-item normal">
-          <div class="range-type">"Normal"</div>
-          <div class="range-value">&lt; 3.0 mg/L</div>
-          <div class="range-note">Too permissive for prevention</div>
+        <div class="range-box range-standard">
+          <div class="range-label">Typical Lab “Normal”</div>
+          <div class="range-value">Often up to ~3.0+ mg/L</div>
+          <div class="range-note">Broad cutoff that can miss nagging low-grade inflammation</div>
         </div>
       </div>
-      <div class="why-missed">
-        <strong>Why Doctors Miss It</strong>
-        Standard CRP is ordered when infection is suspected — not for silent inflammation screening. 
-        Most GPs never distinguish between standard and high-sensitivity versions of this test.
-      </div>
-      <div class="doctor-script">
-        <strong>Say To Your Doctor</strong>
-        "I'd like high-sensitivity CRP specifically — not standard CRP — as an inflammation marker."
-      </div>
-    </div>
 
-  </div>
+      <div class="script-box">
+        <div class="section-label">What to Ask Your Provider</div>
+        <p>“Could we run a high-sensitivity CRP—specifically hs-CRP—to check for low-grade inflammation that might be driving how I feel?”</p>
+      </div>
+    </article>
 
-  <!-- ─── TEST 4: Lp(a) FULL WIDTH ─── -->
-  <div style="margin-bottom: 2px; animation: fadeUp 0.8s 0.35s ease both;">
-  <div class="section-label" style="margin-top: 24px;">Genetic Cardiac Risk — Test Once in a Lifetime</div>
+    <!-- QUICK COMPARISON TABLE -->
+    <section class="card">
+      <div class="lab-num">At-a-Glance Reference</div>
+      <h2 class="lab-title" style="margin-top: 4px;">Your 6-Marker Quick Sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Marker</th>
+              <th>What It Checks</th>
+              <th>Why Basic Panels Miss It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Free T3 &amp; Reverse T3</strong></td>
+              <td>Active thyroid hormone &amp; conversion</td>
+              <td>TSH alone doesn’t show conversion bottlenecks</td>
+            </tr>
+            <tr>
+              <td><strong>Fasting Insulin</strong></td>
+              <td>Early insulin &amp; blood sugar demand</td>
+              <td>Glucose/A1C often stay normal until later stages</td>
+            </tr>
+            <tr>
+              <td><strong>Ferritin</strong></td>
+              <td>Stored iron reserves</td>
+              <td>CBC/hemoglobin can look normal with low stores</td>
+            </tr>
+            <tr>
+              <td><strong>SHBG &amp; Free Testosterone</strong></td>
+              <td>Hormone binding &amp; availability</td>
+              <td>Often left off standard routine checkups</td>
+            </tr>
+            <tr>
+              <td><strong>RBC Magnesium &amp; Electrolytes</strong></td>
+              <td>Cellular mineral &amp; hydration balance</td>
+              <td>Basic panels skip intracellular magnesium</td>
+            </tr>
+            <tr>
+              <td><strong>hs-CRP</strong></td>
+              <td>Low-grade systemic inflammation</td>
+              <td>Standard CRP isn’t tuned for subtle baseline shifts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <div class="test-card-full" data-num="04">
-    <div class="corner-accent"></div>
-    <div class="card-header">
-      <span class="test-id">Test 04 · Genetic Cardiovascular</span>
-      <span class="priority-tag critical">Test Once — Lifetime Data</span>
-    </div>
-    <div class="card-inner">
-      <div>
-        <div class="test-name">Lp(a)</div>
-        <div class="test-fullname">Lipoprotein Little-a</div>
-        <div class="card-body" style="margin-top: 8px;">
-          A genetically determined lipoprotein present in elevated form in ~20% of the population. 
-          Elevated Lp(a) triples cardiovascular risk — even in people with perfect cholesterol, 
-          optimal ApoB, and healthy lifestyle. It is entirely genetic. It cannot be modified by diet or 
-          exercise. But knowing about it changes everything about how you manage risk.
-        </div>
-        <div class="mechanism" style="margin-top: 12px;">
-          <span class="mech-pill">Genetic</span>
-          <span class="mech-pill">Cardiac risk ×3</span>
-          <span class="mech-pill">Stroke risk</span>
-          <span class="mech-pill">Aortic stenosis</span>
-        </div>
-      </div>
-      <div>
-        <div class="range-block" style="margin-top: 0;">
-          <div class="range-item optimal">
-            <div class="range-type">Optimal</div>
-            <div class="range-value">&lt; 30 mg/dL</div>
-            <div class="range-note">Low genetic risk</div>
-          </div>
-          <div class="range-item normal">
-            <div class="range-type">"Normal"</div>
-            <div class="range-value">&lt; 75 mg/dL</div>
-            <div class="range-note">Range is dangerously wide</div>
-          </div>
-        </div>
-        <div class="why-missed" style="margin-top: 10px;">
-          <strong>Why Doctors Never Order It</strong>
-          Only needs testing once (it's genetic — it won't change). Yet it is almost never included in standard 
-          panels. Peter Attia calls it "the most important test nobody gets." 1 in 5 people reading this has 
-          elevated Lp(a) and has no idea.
-        </div>
-      </div>
-      <div>
-        <div class="risk-meter">
-          <div class="risk-label">Population Risk Distribution — Lp(a)</div>
-          <div style="display: flex; flex-direction: column; gap: 8px;">
-            <div>
-              <div style="display: flex; justify-content: space-between; font-size: 9px; color: rgba(245,240,232,0.4); margin-bottom: 4px;">
-                <span>Below 30 mg/dL</span><span>Low Risk</span>
-              </div>
-              <div class="risk-bar-track" style="--fill: 60%">
-                <div class="risk-bar-fill" style="--fill: 60%; background: var(--bio); width: 60%;"></div>
-              </div>
-            </div>
-            <div>
-              <div style="display: flex; justify-content: space-between; font-size: 9px; color: rgba(245,240,232,0.4); margin-bottom: 4px;">
-                <span>30–75 mg/dL</span><span>Elevated</span>
-              </div>
-              <div class="risk-bar-track">
-                <div class="risk-bar-fill" style="width: 20%; background: var(--gold);"></div>
-              </div>
-            </div>
-            <div>
-              <div style="display: flex; justify-content: space-between; font-size: 9px; color: rgba(245,240,232,0.4); margin-bottom: 4px;">
-                <span>Above 75 mg/dL</span><span>High Risk</span>
-              </div>
-              <div class="risk-bar-track">
-                <div class="risk-bar-fill" style="width: 20%; background: var(--alert);"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="doctor-script" style="margin-top: 14px;">
-          <strong>Say To Your Doctor</strong>
-          "I've never had Lp(a) tested. I'd like to add it — it only needs to be done once."
-        </div>
-      </div>
-    </div>
-  </div>
-  </div>
-
-  <!-- ─── TEST 5 ─── -->
-  <div style="animation: fadeUp 0.8s 0.4s ease both;">
-  <div class="section-label" style="margin-top: 24px;">Arterial & Brain Health</div>
-
-  <div class="test-card-full" data-num="05" style="margin-bottom: 32px; border-color: rgba(0,200,122,0.15);">
-    <div class="card-header">
-      <span class="test-id">Test 05 · Vascular & Cognitive</span>
-      <span class="priority-tag essential">Essential Priority</span>
-    </div>
-    <div class="card-inner">
-      <div>
-        <div class="test-name">Homocysteine</div>
-        <div class="test-fullname">Plasma Total Homocysteine</div>
-        <div class="card-body" style="margin-top: 8px;">
-          An amino acid that, when elevated, directly damages arterial walls and accelerates 
-          cognitive decline. Strongly linked to heart attack, stroke, and Alzheimer's disease. 
-          The critical point: elevated homocysteine is almost always caused by B-vitamin 
-          deficiencies (B6, B9, B12) — making it one of the most fixable risks on this list.
-        </div>
-        <div class="mechanism" style="margin-top: 12px;">
-          <span class="mech-pill">Arterial damage</span>
-          <span class="mech-pill">Cognitive decline</span>
-          <span class="mech-pill">Stroke risk</span>
-          <span class="mech-pill">B-vitamin status</span>
-        </div>
-      </div>
-      <div>
-        <div class="range-block" style="margin-top: 0;">
-          <div class="range-item optimal">
-            <div class="range-type">Optimal</div>
-            <div class="range-value">&lt; 9 µmol/L</div>
-            <div class="range-note">Arterially protective</div>
-          </div>
-          <div class="range-item normal">
-            <div class="range-type">"Normal"</div>
-            <div class="range-value">&lt; 15 µmol/L</div>
-            <div class="range-note">Leaves room for damage</div>
-          </div>
-        </div>
-        <div class="why-missed" style="margin-top: 10px;">
-          <strong>Why Doctors Miss It</strong>
-          Almost never ordered unless a patient has already had a cardiovascular event. 
-          Elevated homocysteine is treatable with B-vitamin supplementation — but only 
-          if you know to look for it. Damage from unchecked high homocysteine is not reversible.
-        </div>
-      </div>
-      <div>
-        <div class="card-section-label">If Elevated — Immediate Action</div>
-        <div class="info-list" style="margin-bottom: 14px;">
-          <ul class="info-list">
-            <li>Methylfolate (B9) 400–800 mcg/day</li>
-            <li>Methylcobalamin (B12) 500–1000 mcg/day</li>
-            <li>Pyridoxine (B6) 10–25 mg/day</li>
-            <li>Retest in 90 days — levels normalize quickly</li>
-          </ul>
-        </div>
-        <div class="doctor-script">
-          <strong>Say To Your Doctor</strong>
-          "Can we add plasma homocysteine to my panel? I want to check my arterial and cognitive risk markers."
-        </div>
-      </div>
-    </div>
-  </div>
-  </div>
-
-  <!-- ─── COMPARISON TABLE ─── -->
-  <div class="comparison-section">
-    <div class="section-label">Standard vs. Optimal Reference Ranges — At a Glance</div>
-    <div style="border: 1px solid var(--rule); overflow: hidden;">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>Biomarker</th>
-            <th>Standard "Normal"</th>
-            <th>Longevity Optimal</th>
-            <th>Gap Risk</th>
-            <th>What It Catches Early</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>ApoB</td>
-            <td class="standard">&lt; 130 mg/dL</td>
-            <td class="optimal-val">&lt; 80 mg/dL</td>
-            <td>50 mg/dL gap</td>
-            <td class="detect">Arterial plaque — 15–20 yrs early</td>
-          </tr>
-          <tr>
-            <td>Fasting Insulin</td>
-            <td class="standard">&lt; 25 µIU/mL</td>
-            <td class="optimal-val">&lt; 6 µIU/mL</td>
-            <td>4× threshold</td>
-            <td class="detect">Type 2 diabetes — 10–15 yrs early</td>
-          </tr>
-          <tr>
-            <td>hs-CRP</td>
-            <td class="standard">&lt; 3.0 mg/L</td>
-            <td class="optimal-val">&lt; 1.0 mg/L</td>
-            <td>3× threshold</td>
-            <td class="detect">Chronic disease root cause</td>
-          </tr>
-          <tr>
-            <td>Lp(a)</td>
-            <td class="standard">&lt; 75 mg/dL</td>
-            <td class="optimal-val">&lt; 30 mg/dL</td>
-            <td>2.5× threshold</td>
-            <td class="detect">Genetic cardiac risk — lifetime</td>
-          </tr>
-          <tr>
-            <td>Homocysteine</td>
-            <td class="standard">&lt; 15 µmol/L</td>
-            <td class="optimal-val">&lt; 9 µmol/L</td>
-            <td>66% higher</td>
-            <td class="detect">Arterial + cognitive damage</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- ─── DOCTOR SCRIPT ─── -->
-  <div class="script-panel">
-    <div class="script-title">Your Doctor's Request Script</div>
-    <div class="script-subtitle">COPY THIS · READ IT AT YOUR NEXT APPOINTMENT · SAVE THIS PAGE</div>
-    <div class="script-inner">
-      <div class="script-block">
-        <div class="script-block-label">What To Say — Word For Word</div>
-        <div class="script-text">
-          <strong>"</strong>I'd like to add a few advanced markers to my standard blood panel. Can we include:
-          <strong>ApoB</strong> for cardiovascular particle count,
-          <strong>fasting insulin</strong> for metabolic health,
-          <strong>high-sensitivity CRP</strong> for inflammation,
-          <strong>Lp(a)</strong> for genetic cardiac risk — just once — and
-          <strong>homocysteine</strong> for arterial and brain health.
-          I'm being proactive about long-term disease prevention and these are evidence-based markers
-          I've been researching.<strong>"</strong>
-        </div>
-      </div>
-      <div class="script-block">
-        <div class="script-block-label">If Your GP Refuses — Your Options</div>
-        <div class="script-text">
-          Ask why the test isn't being ordered, and whether it can be added at your own cost — 
-          most are inexpensive. Request a referral to a cardiologist or endocrinologist who routinely 
-          orders these markers. Order direct-to-consumer through 
-          <strong>InsideTracker</strong>, <strong>Function Health</strong>, or 
-          <strong>LabCorp OnDemand</strong> — no GP required. 
-          Total cost for all 5 tests: typically <strong>$100–$200</strong> out of pocket.
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ─── BOTTOM INFO PANELS ─── -->
-  <div class="section-label">Context & Action Framework</div>
-  <div class="bottom-row">
-    <div class="info-panel">
-      <div class="info-panel-title">Where To Order Direct</div>
-      <ul class="info-list">
-        <li><strong>InsideTracker</strong> — full panel + AI analysis, ~$180</li>
-        <li><strong>Function Health</strong> — 100+ biomarkers, ~$500/yr</li>
-        <li><strong>LabCorp OnDemand</strong> — order individual tests, ~$30–60 each</li>
-        <li><strong>Ulta Lab Tests</strong> — most affordable option per test</li>
-        <li><strong>Any Quest / LabCorp location</strong> — with physician order</li>
+    <!-- HOW TO ACTUALLY GET THEM ORDERED (NO PRICES) -->
+    <section class="card">
+      <div class="lab-num">Action Plan</div>
+      <h2 class="lab-title" style="margin-top: 4px;">How to Actually Get These Ordered</h2>
+      <ul class="bullet-clean">
+        <li><strong>Bring a short, calm list to your appointment:</strong> Doctors respond best to focused questions tied to specific symptoms (fatigue, sleep disruption, brain fog, cycle changes).</li>
+        <li><strong>Ask for clarification if a test is declined:</strong> Ask what they’re checking instead, whether a referral to an endocrinologist or hormone-literate clinician makes sense, or if self-pay lab ordering is an option in your area.</li>
+        <li><strong>Use reputable lab channels:</strong> Whether ordered through your primary care doctor, a specialist, or a direct-to-consumer lab portal (such as LabCorp, Quest, or wellness bloodwork platforms), always review full reference units and discuss results with a qualified clinician.</li>
       </ul>
-    </div>
-    <div class="info-panel">
-      <div class="info-panel-title">When To Retest</div>
-      <ul class="info-list">
-        <li><strong>ApoB</strong> — every 6–12 months if elevated</li>
-        <li><strong>Fasting Insulin</strong> — every 6–12 months</li>
-        <li><strong>hs-CRP</strong> — every 6 months (tracks lifestyle changes well)</li>
-        <li><strong>Lp(a)</strong> — once in a lifetime (genetic, won't change)</li>
-        <li><strong>Homocysteine</strong> — every 12 months, or 90 days post-intervention</li>
-      </ul>
-    </div>
-    <div class="info-panel">
-      <div class="info-panel-title">Key Researchers Behind This</div>
-      <ul class="info-list">
-        <li><strong>Peter Attia MD</strong> — longevity medicine, ApoB & Lp(a) advocate</li>
-        <li><strong>Rhonda Patrick PhD</strong> — micronutrient & inflammation research</li>
-        <li><strong>David Sinclair PhD</strong> — epigenetic aging, Harvard</li>
-        <li><strong>Mark Hyman MD</strong> — functional medicine metabolic panels</li>
-        <li><strong>JAMA, NEJM, Lancet</strong> — primary source studies</li>
-      </ul>
-    </div>
+    </section>
+
+    <!-- FUTURE PLAYBOOK TEASER -->
+    <section class="playbook-banner">
+      <div class="eyebrow">Coming Soon to The Long Game</div>
+      <h2>The Full Midlife Lab Deep Dive &amp; Doctor Script Playbook</h2>
+      <p>
+        Ready for the complete midlife vitamin &amp; micronutrient checklist (Vitamin D, active B12/folate, zinc, copper &amp; thyroid cofactors), symptom-to-lab map, and word-for-word pushback scripts when you’re told “everything looks normal”? Keep an eye on the page.
+      </p>
+      <span class="handle-highlight">Follow @the_long_game_daily on Instagram</span>
+    </section>
+
+    <footer>
+      <p><strong>@the_long_game_daily</strong> &bull; The Long Game — Women Over 40</p>
+      <p style="margin-top: 6px;">Educational &amp; informational only. Not medical advice; always consult a licensed healthcare provider regarding testing and treatment.</p>
+    </footer>
+
   </div>
-
-  <!-- ─── FOOTER ─── -->
-  <footer class="footer">
-    <div class="footer-disclaimer">
-      This document is for educational purposes only and does not constitute medical advice. 
-      The information presented is based on published peer-reviewed research and is intended 
-      to support informed conversations with qualified healthcare providers. Always consult 
-      a licensed physician before making changes to your health management. Reference ranges 
-      cited are from published longevity medicine literature and may differ from your 
-      laboratory's standard reference ranges.
-    </div>
-    <div class="footer-brand">
-      <div class="brand-name">Longevity Lab</div>
-      <div class="brand-handle">@youraccount</div>
-      <div style="font-size: 8px; color: rgba(245,240,232,0.2); margin-top: 8px; letter-spacing: 0.1em;">
-        FREE RESOURCE · SHARE FREELY
-      </div>
-    </div>
-  </footer>
-
-</div>
-
 </body>
 </html>
